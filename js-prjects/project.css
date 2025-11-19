@@ -1,0 +1,152 @@
+/* BASIC PAGE SETUP */
+body {
+  background: #0f0c0c;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 15px;
+  font-family: "Helvetica Neue", sans-serif;
+  margin: 0;
+}
+
+/* RESPONSIVE HEADING */
+.h6 {
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 25px;
+
+  background: linear-gradient(90deg, #ff4d8d, #7d5bff, #4ddcff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.25),
+      0 0 20px rgba(125, 91, 255, 0.35),
+      0 0 35px rgba(77, 220, 255, 0.25);
+
+  letter-spacing: 1px;
+  transition: 0.4s ease;
+}
+
+.h6:hover {
+  cursor: pointer;
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* RESPONSIVE SEARCH INPUT */
+.inp {
+  width: 90%;
+  max-width: 450px;
+  font-size: 18px;
+}
+
+/* CARDS CONTAINER - RESPONSIVE */
+.cards {
+  display: flex;
+  flex-wrap: wrap;      /* WRAPS ON SMALL SCREENS */
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 10px;
+}
+
+/* CARD STYLE */
+.card {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(12, 12, 12, 0.4);
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* CARD IMAGE */
+.bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BLUR LAYER */
+.blurred-layer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: bottom;
+  filter: blur(10px);
+  z-index: 1;
+  mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+}
+
+/* CONTENT */
+.content {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  z-index: 2;
+}
+
+.content h3 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.content p {
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.4;
+}
+
+/* --------------------------- */
+/*     RESPONSIVE BREAKPOINTS  */
+/* --------------------------- */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .card {
+    width: 180px;
+    height: 260px;
+  }
+
+  .h6 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+  .card {
+    width: 150px;
+    height: 220px;
+  }
+
+  .content h3 {
+    font-size: 16px;
+  }
+
+  .content p {
+    font-size: 12px;
+  }
+
+  .h6 {
+    font-size: 24px;
+  }
+
+  .inp {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+}
